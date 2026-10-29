@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vault Settings & Passcode — Linux Passkey Vault</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --adw-window-bg: #fafafa;
+      --adw-headerbar-bg: #ebebeb;
+      --adw-card-bg: #ffffff;
+      --adw-entry-bg: #ffffff;
+      --adw-fg: #2e3436;
+      --adw-dim: #5e5c64;
+      --adw-border: rgba(0, 0, 0, 0.12);
+      --adw-accent: #3584e4;
+      --adw-accent-hover: #1c71d8;
+      --adw-accent-text: #1c71d8;
+      --adw-button-bg: rgba(0, 0, 0, 0.08);
+      --adw-button-hover: rgba(0, 0, 0, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --adw-window-bg: #242424;
+        --adw-headerbar-bg: #303030;
+        --adw-card-bg: #383838;
+        --adw-entry-bg: #2b2b2b;
+        --adw-fg: #ffffff;
+        --adw-dim: rgba(255, 255, 255, 0.65);
+        --adw-border: rgba(255, 255, 255, 0.12);
+        --adw-accent: #3584e4;
+        --adw-accent-hover: #4a94ec;
+        --adw-accent-text: #78aeed;
+        --adw-button-bg: rgba(255, 255, 255, 0.1);
+        --adw-button-hover: rgba(255, 255, 255, 0.16);
+      }
+    }
+    * { box-sizing: border-box; font-family: Cantarell, Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--adw-window-bg);
+      color: var(--adw-fg);
+      padding: 32px 16px;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--adw-border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand h1 {
+      font-size: 22px;
+      margin: 0;
+    }
+    .brand p {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--adw-dim);
+    }
+    .card {
+      background: var(--adw-card-bg);
+      border: 1px solid var(--adw-border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      font-size: 16px;
+      margin: 0 0 6px;
+      color: var(--adw-fg);
+    }
+    .card p.sub {
+      font-size: 13px;
+      color: var(--adw-dim);
+      margin: 0 0 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--adw-dim);
+      margin-bottom: 6px;
+    }
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--adw-border);
+      background: var(--adw-entry-bg);
+      color: var(--adw-fg);
+      font-size: 13.5px;
+    }
+    .btn {
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--adw-accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--adw-accent-hover);
+    }
+    .btn-secondary {
+      background: var(--adw-button-bg);
+      color: var(--adw-fg);
+      border-color: var(--adw-border);
+    }
+    .btn-secondary:hover {
+      background: var(--adw-button-hover);
+    }
+    .alert {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .alert.ok {
+      display: block;
+      background: rgba(46, 194, 126, 0.16);
+      border: 1px solid #2ec27e;
+    }
+    .alert.err {
+      display: block;
+      background: rgba(224, 27, 36, 0.16);
+      border: 1px solid #e01b24;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--adw-border);
+    }
+    th {
+      color: var(--adw-dim);
+      font-weight: 600;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="brand">
+        <img src="../icons/icon.svg" width="38" height="38" alt="Icon" />
+        <div>
+          <h1>Linux Passkey Vault</h1>
+          <p>Sandboxed FIDO2 Passkeys for Linux & Flatpak Firefox (Zero External Dependencies)</p>
+        </div>
+      </div>
+      <button class="btn btn-secondary" id="open-demo-top">🧪 Open WebAuthn Test Suite</button>
+    </div>
+
+    <div id="alert-box" class="alert"></div>
+
+    <!-- Universal Passcode Management -->
+    <div class="card">
+      <h2>🔐 Universal Passcode</h2>
+      <p class="sub" id="passcode-status-desc">
+        All passkey private keys are encrypted locally using AES-256-GCM with a key derived via PBKDF2-HMAC-SHA256 (310,000 iterations) from your Universal Passcode.
+      </p>
+
+      <div id="init-passcode-section" style="display:none;">
+        <div class="grid-2">
+          <div class="field">
+            <label>Set Universal Passcode</label>
+            <input type="password" id="new-init-pass" class="input" placeholder="Min 4 characters" />
+          </div>
+          <div class="field">
+            <label>Confirm Universal Passcode</label>
+            <input type="password" id="new-init-pass-confirm" class="input" placeholder="Confirm passcode" />
+          </div>
+        </div>
+        <button class="btn btn-primary" id="btn-init-pass">Initialize Universal Passcode</button>
+      </div>
+
+      <div id="change-passcode-section" style="display:none;">
+        <div class="grid-2">
+          <div class="field">
+            <label>Current Universal Passcode</label>
+            <input type="password" id="cur-pass" class="input" placeholder="Current passcode" />
+          </div>
+          <div class="field">
+            <label>New Universal Passcode</label>
+            <input type="password" id="next-pass" class="input" placeholder="New passcode (min 4 chars)" />
+          </div>
+        </div>
+        <button class="btn btn-primary" id="btn-change-pass">Update Universal Passcode</button>
+        <button class="btn btn-secondary" id="btn-lock-vault" style="margin-left:8px;">Lock Vault Session Now</button>
+      </div>
+    </div>
+
+    <!-- Security Preferences -->
+    <div class="card">
+      <h2>🛡️ Vault Security & Phone Bridge Service</h2>
+      <p class="sub">
+        Configure how often your Universal Passcode is required, and view the status of the local FIDO2 CTAP 2.2 Bluetooth bridge service (<code>linux-passkey-bridge</code>).
+      </p>
+      <div class="field">
+        <label>FIDO:/ Phone Bluetooth Bridge Service Status</label>
+        <div id="bridge-service-status" style="padding:10px 12px; border-radius:8px; border:1px solid var(--adw-border); background:var(--adw-entry-bg); font-size:13px;">
+          Checking local bridge daemon on <code>127.0.0.1:8765</code>...
+        </div>
+      </div>
+      <div class="field">
+        <label>Passcode Prompt Policy</label>
+        <select id="setting-cache-mins" class="input">
+          <option value="0">Require Universal Passcode on every signature (Recommended)</option>
+          <option value="5">Keep unlocked in memory for 5 minutes</option>
+          <option value="15">Keep unlocked in memory for 15 minutes</option>
+          <option value="60">Keep unlocked in memory for 60 minutes</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" id="btn-save-settings">Save Preferences</button>
+    </div>
+
+    <!-- Stored Passkeys Table -->
+    <div class="card">
+      <h2>🔑 Encrypted Local Passkeys</h2>
+      <p class="sub">Passkeys stored inside your sandboxed Firefox profile.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Website (RP ID)</th>
+            <th>Account</th>
+            <th>Source</th>
+            <th>Signatures</th>
+            <th>Created</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="creds-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- Encrypted Backup Export / Import -->
+    <div class="card">
+      <h2>📦 Encrypted Vault Backup (Export / Import)</h2>
+      <p class="sub">
+        Export or import your encrypted vault JSON. Private keys remain encrypted with your Universal Passcode.
+      </p>
+      <div class="grid-2">
+        <div>
+          <div class="field">
+            <label>Enter Universal Passcode to Export</label>
+            <input type="password" id="export-pass" class="input" placeholder="Universal Passcode" />
+          </div>
+          <button class="btn btn-secondary" id="btn-export">⬇ Download Encrypted Vault JSON</button>
+        </div>
+        <div>
+          <div class="field">
+            <label>Import Encrypted Vault JSON File</label>
+            <input type="file" id="import-file" class="input" accept=".json" />
+          </div>
+          <div class="field">
+            <label>Backup Passcode</label>
+            <input type="password" id="import-pass" class="input" placeholder="Passcode for backup file" />
+          </div>
+          <button class="btn btn-secondary" id="btn-import">⬆ Import Encrypted Backup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

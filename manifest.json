@@ -1,0 +1,65 @@
+{
+  "manifest_version": 2,
+  "name": "Linux Passkey Vault (Sandboxed FIDO2)",
+  "version": "1.1.1",
+  "description": "Local encrypted FIDO2 Passkey manager for Linux & Flatpak Firefox with Universal Passcode signing and CTAP 2.2 FIDO:/ Phone QR authentication.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "linux-passkeys@sandbox.local",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "lib/cbor.js",
+      "lib/crypto.js",
+      "lib/fido2.js",
+      "lib/qrcode.js",
+      "lib/sync.js",
+      "background/background.js"
+    ],
+    "persistent": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "lib/qrcode.js",
+        "content/content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "browser_action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Linux Passkey Vault",
+    "default_icon": {
+      "48": "icons/icon.svg",
+      "96": "icons/icon.svg"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "web_accessible_resources": [
+    "content/page-bridge.js",
+    "test/demo.html"
+  ]
+}

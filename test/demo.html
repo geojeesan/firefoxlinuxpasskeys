@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>WebAuthn Relying Party Test Suite — Linux Passkey Vault</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, sans-serif; }
+    body {
+      margin: 0;
+      background: #090d16;
+      color: #f8fafc;
+      padding: 28px 16px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+      border: 1px solid #334155;
+      border-radius: 18px;
+      padding: 22px 26px;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: #38bdf8;
+    }
+    .card p {
+      margin: 0 0 14px;
+      font-size: 12.5px;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+    .input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #020617;
+      color: #f8fafc;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #4f46e5, #0891b2);
+      color: #ffffff;
+    }
+    .btn:hover { filter: brightness(1.1); }
+    .log-panel {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .log-panel h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    pre {
+      margin: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #86efac;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>🧪 FIDO2 / WebAuthn End-to-End Relying Party Verifier</h1>
+      <p>
+        Test passkey creation, Universal Passcode signing, cryptographic signature verification,
+        and Phone QR Code Sync directly inside your sandboxed Firefox environment.
+      </p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div>
+          <h3>1. Register Passkey (create)</h3>
+          <p>
+            Calls <code>navigator.credentials.create({ publicKey })</code>.
+            Intercepts the request, encrypts the FIDO2 keypair with your Universal Passcode, and verifies CBOR attestation.
+          </p>
+          <input type="text" id="reg-username" class="input" value="linux-user@example.com" placeholder="Username" />
+        </div>
+        <button class="btn" id="btn-test-create">🔑 Register New Passkey</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>2. Sign In with Passcode (get)</h3>
+          <p>
+            Calls <code>navigator.credentials.get({ publicKey })</code>.
+            Unlocks your local passkey with your Universal Passcode and cryptographically verifies the ASN.1 DER ECDSA signature.
+          </p>
+        </div>
+        <button class="btn" id="btn-test-get">✍️ Sign In with Universal Passcode</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>3. Missing Passkey → Phone QR Sync</h3>
+          <p>
+            Requests a passkey not yet in your local vault. Automatically displays the QR Code to sync and sign from your phone!
+          </p>
+        </div>
+        <button class="btn" id="btn-test-qr">📱 Trigger Phone QR Code Sync</button>
+      </div>
+    </div>
+
+    <div class="log-panel">
+      <h3>Cryptographic Verification Output</h3>
+      <pre id="output-log">Ready. Click any action above to test WebAuthn interception & cryptographic verification.</pre>
+    </div>
+  </div>
+
+  <script src="../lib/cbor.js"></script>
+  <script src="../lib/crypto.js"></script>
+  <script src="../lib/fido2.js"></script>
+  <script src="../lib/qrcode.js"></script>
+  <script src="../content/content.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

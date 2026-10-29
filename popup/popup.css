@@ -1,0 +1,308 @@
+/**
+ * GNOME Libadwaita / GTK4 Adaptive Theme (Light & Dark Mode)
+ */
+:root {
+  color-scheme: light dark;
+  --adw-window-bg: #fafafa;
+  --adw-headerbar-bg: #ebebeb;
+  --adw-card-bg: #ffffff;
+  --adw-row-bg: #f6f5f4;
+  --adw-entry-bg: #ffffff;
+  --adw-fg: #2e3436;
+  --adw-dim: #5e5c64;
+  --adw-border: rgba(0, 0, 0, 0.12);
+  --adw-accent: #3584e4;
+  --adw-accent-hover: #1c71d8;
+  --adw-accent-text: #1c71d8;
+  --adw-button-bg: rgba(0, 0, 0, 0.08);
+  --adw-button-hover: rgba(0, 0, 0, 0.12);
+  --adw-switch-off: rgba(0, 0, 0, 0.22);
+  --adw-destructive: #e01b24;
+  --adw-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --adw-window-bg: #242424;
+    --adw-headerbar-bg: #303030;
+    --adw-card-bg: #383838;
+    --adw-row-bg: #323232;
+    --adw-entry-bg: #2b2b2b;
+    --adw-fg: #ffffff;
+    --adw-dim: rgba(255, 255, 255, 0.65);
+    --adw-border: rgba(255, 255, 255, 0.12);
+    --adw-accent: #3584e4;
+    --adw-accent-hover: #4a94ec;
+    --adw-accent-text: #78aeed;
+    --adw-button-bg: rgba(255, 255, 255, 0.1);
+    --adw-button-hover: rgba(255, 255, 255, 0.16);
+    --adw-switch-off: rgba(255, 255, 255, 0.24);
+    --adw-destructive: #ff7b63;
+    --adw-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Cantarell, Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, sans-serif;
+}
+
+html, body {
+  margin: 0;
+  width: 370px;
+  min-height: 430px;
+  background-color: var(--adw-window-bg);
+  color: var(--adw-fg);
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background-color: var(--adw-headerbar-bg);
+  border-bottom: 1px solid var(--adw-border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--adw-fg);
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--adw-dim);
+  margin-top: 1px;
+}
+
+/* GTK4 Switch */
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: var(--adw-switch-off);
+  border-radius: 999px;
+  transition: background-color 0.18s ease;
+}
+
+.slider::before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.18s ease;
+}
+
+.toggle input:checked + .slider {
+  background-color: var(--adw-accent);
+}
+
+.toggle input:checked + .slider::before {
+  transform: translateX(20px);
+}
+
+.container {
+  padding: 14px 16px;
+}
+
+/* Adwaita Boxed List / Card */
+.panel {
+  background-color: var(--adw-card-bg);
+  border: 1px solid var(--adw-border);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: var(--adw-shadow);
+}
+
+.panel-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.panel-title {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--adw-fg);
+}
+
+.panel-desc {
+  font-size: 12px;
+  color: var(--adw-dim);
+  margin: 4px 0 10px;
+  line-height: 1.45;
+}
+
+/* GTK4 Entry */
+.input {
+  width: 100%;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--adw-border);
+  background-color: var(--adw-entry-bg);
+  color: var(--adw-fg);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input:focus {
+  border-color: var(--adw-accent);
+  box-shadow: 0 0 0 2px rgba(53, 132, 228, 0.3);
+}
+
+/* GTK4 Buttons */
+.btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 12.5px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--adw-accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--adw-accent-hover);
+}
+
+.btn-secondary {
+  background-color: var(--adw-button-bg);
+  color: var(--adw-fg);
+  border-color: var(--adw-border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--adw-button-hover);
+}
+
+.btn-link {
+  background-color: rgba(53, 132, 228, 0.15);
+  border: 1px solid rgba(53, 132, 228, 0.3);
+  color: var(--adw-accent-text);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-link:hover {
+  background-color: rgba(53, 132, 228, 0.24);
+}
+
+.cred-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 18px 10px;
+  color: var(--adw-dim);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cred-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background-color: var(--adw-row-bg);
+  border: 1px solid var(--adw-border);
+}
+
+.cred-card.current-rp {
+  border-color: var(--adw-accent);
+}
+
+.cred-rp {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--adw-accent-text);
+}
+
+.cred-user {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--adw-fg);
+  margin-top: 2px;
+}
+
+.cred-meta {
+  font-size: 11px;
+  color: var(--adw-dim);
+  margin-top: 2px;
+}
+
+.del-btn {
+  background-color: var(--adw-button-bg);
+  border: 1px solid var(--adw-border);
+  color: var(--adw-dim);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.del-btn:hover {
+  border-color: var(--adw-destructive);
+  color: var(--adw-destructive);
+}
+
+.status-msg {
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin-bottom: 10px;
+  background-color: rgba(53, 132, 228, 0.14);
+  border: 1px solid rgba(53, 132, 228, 0.35);
+  color: var(--adw-accent-text);
+}
+
+.footer-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.footer-actions .btn {
+  flex: 1;
+}

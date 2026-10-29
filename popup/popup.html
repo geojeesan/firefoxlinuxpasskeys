@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linux Passkey Vault</title>
+  <link rel="stylesheet" href="popup.css" />
+  <style>
+    html, body {
+      width: 370px !important;
+      min-width: 370px !important;
+      min-height: 430px !important;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">
+      <img src="../icons/icon.svg" alt="Icon" width="24" height="24" />
+      <div>
+        <div class="brand-title">Passkey Vault</div>
+        <div class="brand-sub" id="vault-status-text">Sandboxed FIDO2 Authenticator</div>
+      </div>
+    </div>
+    <label class="toggle" title="Enable/Disable WebAuthn Interception">
+      <input type="checkbox" id="intercept-toggle" checked />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <main class="container">
+    <!-- Universal Passcode Setup / Status Banner -->
+    <section class="panel" id="passcode-setup-panel" style="display:none;">
+      <div class="panel-title">Set Universal Passcode</div>
+      <p class="panel-desc">
+        Your passkeys are encrypted locally inside Firefox using AES-256-GCM derived from your Universal Passcode.
+      </p>
+      <input type="password" id="init-passcode" class="input" placeholder="New Universal Passcode (min 4 chars)" />
+      <input type="password" id="init-passcode-confirm" class="input" placeholder="Confirm Universal Passcode" style="margin-top:6px;" />
+      <button class="btn btn-primary" id="init-passcode-btn" style="margin-top:8px; width:100%;">
+        Initialize Encrypted Vault
+      </button>
+    </section>
+
+    <div id="status-msg" class="status-msg" style="display:none;"></div>
+
+    <!-- Current Tab Passkeys -->
+    <section class="panel">
+      <div class="panel-header-row">
+        <div class="panel-title">Stored Passkeys (<span id="cred-count">0</span>)</div>
+      </div>
+      <div id="cred-list" class="cred-list">
+        <div class="empty-state">
+          Loading encrypted vault...
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-actions">
+      <button class="btn btn-secondary" id="open-demo-btn">Test Passkeys & QR</button>
+      <button class="btn btn-secondary" id="open-options-btn">Preferences</button>
+    </div>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
