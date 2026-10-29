@@ -7,6 +7,8 @@ rm -f dist/linux-passkey-vault.xpi dist/linux-passkey-vault.zip dist/linux-passk
 
 zip -r -9 dist/linux-passkey-vault.xpi \
   manifest.json \
+  LICENSE \
+  PRIVACY.md \
   icons/ \
   lib/*.js \
   background/ \

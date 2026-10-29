@@ -77,3 +77,10 @@ Before publishing your release, update the `BRIDGE_DOWNLOAD_URL` constant in [`l
 const BRIDGE_DOWNLOAD_URL = 'https://github.com/YOUR_USERNAME/firefoxlinuxpasskeys/releases/latest/download/linux-passkey-bridge';
 ```
 Then run `./package-xpi.sh` to rebuild `dist/linux-passkey-vault.xpi`.
+
+---
+
+## License & Privacy
+
+- **License:** [MIT License](./LICENSE)
+- **Privacy Policy:** [PRIVACY.md](./PRIVACY.md) — Zero data collection (`"data_collection_permissions": { "required": ["none"] }`). All passkeys are encrypted with `AES-256-GCM` and stored strictly in local browser storage.
