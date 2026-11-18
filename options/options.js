@@ -61,7 +61,7 @@
           throw new Error('Not ready');
         }
       } catch (e) {
-        const dlUrl = status.bridgeDownloadUrl || 'https://github.com/YOUR_USERNAME/firefoxlinuxpasskeys/releases/latest/download/linux-passkey-bridge';
+        const dlUrl = status.bridgeDownloadUrl || 'https://github.com/geojeesan/firefoxlinuxpasskeys/releases/download/v1.0/linux-passkey-bridge';
         bridgeStatusEl.innerHTML = `<span style="color:#e01b24; font-weight:600;">○ Not Running</span> — <a href="${escapeHtml(dlUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--adw-accent-text); font-weight:600;">⬇ Download linux-passkey-bridge</a> and run <code>./linux-passkey-bridge install</code> to auto-start on login.`;
       }
     }

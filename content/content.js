@@ -551,7 +551,7 @@
                 ${preflight.bridgeDetected ? `
                   <button class="btn btn-secondary" id="lpv-switch-qr">📱 Use Phone Passkey (FIDO:/ QR)</button>
                 ` : `
-                  <a class="btn btn-secondary" id="lpv-download-bridge" href="${escapeHtml(preflight.bridgeDownloadUrl || 'https://github.com/YOUR_USERNAME/firefoxlinuxpasskeys/releases/latest/download/linux-passkey-bridge')}" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">⬇ Download Phone Bridge</a>
+                  <a class="btn btn-secondary" id="lpv-download-bridge" href="${escapeHtml(preflight.bridgeDownloadUrl || 'https://github.com/geojeesan/firefoxlinuxpasskeys/releases/download/v1.0/linux-passkey-bridge')}" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">⬇ Download Phone Bridge</a>
                 `}
                 <button class="btn btn-secondary" id="lpv-passthrough">Browser / USB Key</button>
               </div>
@@ -763,7 +763,7 @@
                 ${preflight.bridgeDetected ? `
                   <button class="btn btn-secondary" id="lpv-switch-qr">📱 Phone Passkey (FIDO:/ QR)</button>
                 ` : `
-                  <a class="btn btn-secondary" id="lpv-download-bridge" href="${escapeHtml(preflight.bridgeDownloadUrl || 'https://github.com/YOUR_USERNAME/firefoxlinuxpasskeys/releases/latest/download/linux-passkey-bridge')}" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">⬇ Download Phone Bridge</a>
+                  <a class="btn btn-secondary" id="lpv-download-bridge" href="${escapeHtml(preflight.bridgeDownloadUrl || 'https://github.com/geojeesan/firefoxlinuxpasskeys/releases/download/v1.0/linux-passkey-bridge')}" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">⬇ Download Phone Bridge</a>
                 `}
                 <button class="btn btn-secondary" id="lpv-passthrough">Browser / USB Key</button>
               </div>
@@ -775,7 +775,7 @@
                   <div style="font-size:13px; color:var(--adw-dim); margin-bottom:12px; line-height:1.5;">
                     To authenticate with a passkey stored on your iPhone or Android phone over Bluetooth, download and install <code>linux-passkey-bridge</code>:
                   </div>
-                  <a class="btn btn-primary" href="${escapeHtml(preflight.bridgeDownloadUrl || 'https://github.com/YOUR_USERNAME/firefoxlinuxpasskeys/releases/latest/download/linux-passkey-bridge')}" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-block; width:100%; margin-bottom:10px;">
+                  <a class="btn btn-primary" href="${escapeHtml(preflight.bridgeDownloadUrl || 'https://github.com/geojeesan/firefoxlinuxpasskeys/releases/download/v1.0/linux-passkey-bridge')}" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-block; width:100%; margin-bottom:10px;">
                     ⬇ Download linux-passkey-bridge
                   </a>
                   <div style="font-size:11.5px; color:var(--adw-dim); background:var(--adw-entry-bg); padding:8px 10px; border-radius:6px; border:1px solid var(--adw-border); text-align:left; font-family:monospace;">

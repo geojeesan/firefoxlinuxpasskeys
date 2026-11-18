@@ -25,7 +25,7 @@ Because sandboxed browsers (such as Flatpak Firefox) cannot access raw BlueZ Blu
 
 ### 1. Download & Install `linux-passkey-bridge`
 
-Download [`linux-passkey-bridge`](./linux-passkey-bridge) (or click **⬇ Download Phone Bridge** inside the extension modal) and run:
+Download [`linux-passkey-bridge`](https://github.com/geojeesan/firefoxlinuxpasskeys/releases/download/v1.0/linux-passkey-bridge) (or click **⬇ Download Phone Bridge** inside the extension modal) and run:
 
 ```bash
 chmod +x linux-passkey-bridge
@@ -58,8 +58,11 @@ linux-passkey-bridge uninstall
 
 ## Installing the Firefox Add-on
 
-### Option 1: Install from Mozilla Add-ons (AMO) or Signed `.xpi`
-Drag and drop `dist/linux-passkey-vault.xpi` into Firefox, or install directly from your published AMO listing.
+### Option 1: Install from Mozilla Add-ons (AMO)
+Install directly from Firefox Add-ons:
+- **Firefox Add-ons (AMO):** https://addons.mozilla.org/en-US/firefox/addon/linux-passkey-vault
+
+Or drag and drop `dist/linux-passkey-vault.xpi` into Firefox if installing a signed `.xpi` locally.
 
 ### Option 2: Load in Flatpak Firefox / Development (`about:debugging`)
 1. Run `./package-xpi.sh` to build `dist/linux-passkey-vault.xpi` (automatically copied to `~/Downloads/linux-passkey-vault.xpi` for Flatpak Firefox).
@@ -74,7 +77,7 @@ Before publishing your release, update the `BRIDGE_DOWNLOAD_URL` constant in [`l
 
 ```js
 // lib/sync.js
-const BRIDGE_DOWNLOAD_URL = 'https://github.com/YOUR_USERNAME/firefoxlinuxpasskeys/releases/latest/download/linux-passkey-bridge';
+const BRIDGE_DOWNLOAD_URL = 'https://github.com/geojeesan/firefoxlinuxpasskeys/releases/download/v1.0/linux-passkey-bridge';
 ```
 Then run `./package-xpi.sh` to rebuild `dist/linux-passkey-vault.xpi`.
 
