@@ -18,6 +18,7 @@ import asyncio
 import base64
 import hashlib
 import hmac
+import importlib
 import json
 import os
 import shutil
@@ -68,6 +69,10 @@ MSG_JSON = 3
 P256_ORDER = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
 
 
+# ============================================================================
+# Helper functions
+# ============================================================================
+
 def b64url_encode(data: bytes) -> str:
     return base64.urlsafe_b64encode(data).rstrip(b"=").decode("ascii")
 
@@ -77,6 +82,28 @@ def b64url_decode(s: str) -> bytes:
         return b""
     pad = "=" * ((4 - len(s) % 4) % 4)
     return base64.urlsafe_b64decode(s + pad)
+
+def check_dependencies(verbose: bool = True) -> bool:
+    dep_list = {
+        "dbus": "python3-dbus",
+        "dbus.mainloop.glib": "python3-dbus",
+        "gi": "python3-gi",
+        "gi.repository.GLib": "python3-gi",
+        "websockets": "python3-websockets"
+    }
+    missing = set()
+    for module, package in dep_list.items():
+        try:
+            importlib.import_module(module)
+        except (ImportError, ValueError) as e:
+            missing.add(package)
+            if verbose:
+                print(f"[ERROR] {module}: {e}")
+    if verbose and missing:
+        print("\nRequired dependencies missing or unusable.")
+        print("On Debian/Ubuntu, try:")
+        print(f"   sudo apt install {' '.join(sorted(missing))}")
+    return not missing
 
 
 # ============================================================================
