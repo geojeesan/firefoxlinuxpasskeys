@@ -18,6 +18,7 @@ import asyncio
 import base64
 import hashlib
 import hmac
+import importlib
 import json
 import os
 import shutil
@@ -68,6 +69,10 @@ MSG_JSON = 3
 P256_ORDER = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
 
 
+# ============================================================================
+# Helper functions
+# ============================================================================
+
 def b64url_encode(data: bytes) -> str:
     return base64.urlsafe_b64encode(data).rstrip(b"=").decode("ascii")
 
@@ -77,6 +82,28 @@ def b64url_decode(s: str) -> bytes:
         return b""
     pad = "=" * ((4 - len(s) % 4) % 4)
     return base64.urlsafe_b64decode(s + pad)
+
+def check_dependencies(verbose: bool = True) -> bool:
+    dep_list = {
+        "dbus": "python3-dbus",
+        "dbus.mainloop.glib": "python3-dbus",
+        "gi": "python3-gi",
+        "gi.repository.GLib": "python3-gi",
+        "websockets": "python3-websockets"
+    }
+    missing = set()
+    for module, package in dep_list.items():
+        try:
+            importlib.import_module(module)
+        except (ImportError, ValueError) as e:
+            missing.add(package)
+            if verbose:
+                print(f"[ERROR] {module}: {e}")
+    if verbose and missing:
+        print("\nRequired dependencies missing or unusable.")
+        print("On Debian/Ubuntu, try:")
+        print(f"   sudo apt install {' '.join(sorted(missing))}")
+    return not missing
 
 
 # ============================================================================
@@ -1023,6 +1050,8 @@ class CableBridgeHandler(BaseHTTPRequestHandler):
 
 
 def cmd_run(port: int):
+    if not check_dependencies():
+        sys.exit(os.EX_CONFIG)
     global CABLE_MANAGER
     CABLE_MANAGER = CableSessionManager()
     server = ThreadingHTTPServer(("127.0.0.1", port), CableBridgeHandler)
@@ -1062,6 +1091,8 @@ def get_install_paths():
 
 
 def cmd_install(port: int):
+    if not check_dependencies():
+        sys.exit(os.EX_CONFIG)
     paths = get_install_paths()
     os.makedirs(paths["bin_dir"], exist_ok=True)
     os.makedirs(paths["systemd_dir"], exist_ok=True)
@@ -1083,6 +1114,7 @@ Type=simple
 ExecStart={sys.executable} {paths['bin_path']} run --port {port}
 Restart=on-failure
 RestartSec=3
+RestartPreventExitStatus=78
 Environment=PYTHONUNBUFFERED=1
 
 [Install]
@@ -1137,6 +1169,7 @@ def cmd_uninstall():
 def cmd_status(port: int):
     paths = get_install_paths()
     print(f"=== {APP_NAME} v{APP_VERSION} Status ===")
+    print(f"Dependencies Met  : {'Yes' if check_dependencies(verbose=False) else 'No'}")
     print(f"Binary Installed  : {'Yes (' + paths['bin_path'] + ')' if os.path.exists(paths['bin_path']) else 'No'}")
     print(f"Systemd Unit      : {'Yes (' + paths['systemd_unit'] + ')' if os.path.exists(paths['systemd_unit']) else 'No'}")
     print(f"XDG Autostart     : {'Yes (' + paths['autostart_desktop'] + ')' if os.path.exists(paths['autostart_desktop']) else 'No'}")
