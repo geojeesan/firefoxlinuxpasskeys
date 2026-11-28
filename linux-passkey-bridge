@@ -1169,6 +1169,7 @@ def cmd_uninstall():
 def cmd_status(port: int):
     paths = get_install_paths()
     print(f"=== {APP_NAME} v{APP_VERSION} Status ===")
+    print(f"Dependencies Met  : {'Yes' if check_dependencies(verbose=False) else 'No'}")
     print(f"Binary Installed  : {'Yes (' + paths['bin_path'] + ')' if os.path.exists(paths['bin_path']) else 'No'}")
     print(f"Systemd Unit      : {'Yes (' + paths['systemd_unit'] + ')' if os.path.exists(paths['systemd_unit']) else 'No'}")
     print(f"XDG Autostart     : {'Yes (' + paths['autostart_desktop'] + ')' if os.path.exists(paths['autostart_desktop']) else 'No'}")
