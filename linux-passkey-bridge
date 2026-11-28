@@ -1050,6 +1050,8 @@ class CableBridgeHandler(BaseHTTPRequestHandler):
 
 
 def cmd_run(port: int):
+    if not check_dependencies():
+        sys.exit(os.EX_CONFIG)
     global CABLE_MANAGER
     CABLE_MANAGER = CableSessionManager()
     server = ThreadingHTTPServer(("127.0.0.1", port), CableBridgeHandler)
@@ -1089,6 +1091,8 @@ def get_install_paths():
 
 
 def cmd_install(port: int):
+    if not check_dependencies():
+        sys.exit(os.EX_CONFIG)
     paths = get_install_paths()
     os.makedirs(paths["bin_dir"], exist_ok=True)
     os.makedirs(paths["systemd_dir"], exist_ok=True)
@@ -1110,6 +1114,7 @@ Type=simple
 ExecStart={sys.executable} {paths['bin_path']} run --port {port}
 Restart=on-failure
 RestartSec=3
+RestartPreventExitStatus=78
 Environment=PYTHONUNBUFFERED=1
 
 [Install]
